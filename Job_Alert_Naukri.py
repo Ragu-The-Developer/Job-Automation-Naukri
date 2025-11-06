@@ -56,13 +56,13 @@ def get_naukri_jobs(keyword, location):
     return jobs
 
 def main():
-    print("🚀 Job alert bot started...")
+    print(" Job alert bot started...")
     while True:
         for keyword in SEARCH_KEYWORDS:
             jobs = get_naukri_jobs(keyword, LOCATION)
             for title, company, link, date_posted in jobs:
                 if link not in sent_jobs:
-                    msg = f"📢 *{title}*\n🏢 {company}\n📍 {LOCATION}\n🕒 {date_posted}\n🔗 {link}"
+                    msg = f" *{title}*\n {company}\n {LOCATION}\n {date_posted}\n {link}"
                     send_telegram(msg)
                     sent_jobs.add(link)
         time.sleep(CHECK_INTERVAL)
